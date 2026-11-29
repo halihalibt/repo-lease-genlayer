@@ -26,7 +26,10 @@ function checkTransaction(tx, step, address) {
     const raw = tx.data?.calldata?.base64 ?? leader?.calldata?.base64;
     const decoded = abi.calldata.decode(Buffer.from(raw, "base64"));
     assert.equal(decoded.get("method") ?? decoded.get(""), step.method);
-    assert.deepEqual(JSON.parse(json(decoded.get("args"))), step.args);
+    const decodedArgs = JSON.stringify(decoded.get("args"), (_, item) =>
+      typeof item === "bigint" && item >= BigInt(Number.MIN_SAFE_INTEGER) && item <= BigInt(Number.MAX_SAFE_INTEGER)
+        ? Number(item) : typeof item === "bigint" ? String(item) : item);
+    assert.deepEqual(JSON.parse(decodedArgs), step.args);
   }
   if (step.reject) {
     assert.equal(receipt.execution, "ERROR", step.label);
