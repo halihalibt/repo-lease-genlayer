@@ -1,0 +1,84 @@
+{
+  "command": "genvm-lint check contracts/repo_lease.py --json",
+  "tool_version": "0.11.0",
+  "release_artifacts": "v0.2.16",
+  "runner": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }",
+  "source_sha256": "3842b481a6c464acf01ba4f3fee273b599d8e37f21bf4582894ade337ac95433",
+  "result": {
+    "ok": true,
+    "lint": {
+      "ok": true,
+      "passed": 2,
+      "warnings": [
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 50,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 52,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 57,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 68,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 72,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 75,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 79,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 86,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 97,
+          "col": 12
+        },
+        {
+          "code": "W004",
+          "msg": "Bare Python exception 'ValueError' in contract; use gl.vm.UserError(\"message\") instead",
+          "line": 99,
+          "col": 12
+        }
+      ]
+    },
+    "validate": {
+      "ok": true,
+      "contract": "RepoLease",
+      "methods": 5,
+      "view_methods": 2,
+      "write_methods": 3,
+      "ctor_params": 0
+    }
+  }
+}
