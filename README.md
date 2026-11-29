@@ -14,3 +14,11 @@ A marker proves publication at the consensus observation time. It does not ident
 ## Reproduce
 
 Use Node.js 22+ and Python 3.11+. Run `npm ci`, `npm test`, and `genvm-lint check contracts/repo_lease.py --json`. For a new deployment use a public test repository under your control. Set its marker file to 64 zero digits, then run `npm run live -- /tmp/repo-lease-live.json owner/repo`. The script deploys, requests a challenge and exercises rejection with the placeholder. Replace the marker with the printed digest, publish to public main, and resume using the same journal. The script uses disposable wallets and faucet test GEN for Stable Studionet fees.
+
+## Stable Studionet example
+
+The demo wallet requested a challenge for `halihalibt/repo-lease-genlayer`. The [published marker revision](https://github.com/halihalibt/repo-lease-genlayer/blob/3c2399bba79b475b1e7af4c7fdc8be5c9e4fc2ce/genlayer-repo-proof.txt) enabled a successful full-consensus proof. The finalized record contains generation 1, the claimant wallet, the exact marker, and the lease expiry. The challenge was consumed.
+
+The live checks cover a wrong marker, replay of a consumed challenge, outsider release, and stale-generation release. The journal also preserves an unavailable-marker receipt and an additional mismatch observed after the publication commit. Public Raw responses can take time to reflect updates across fetchers. Successful release and expiry boundaries are covered by local tests.
+
+[Deployment, transactions, and verification](evidence/README.md)

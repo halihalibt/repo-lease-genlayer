@@ -1,0 +1,172 @@
+{
+  "chain": 61999,
+  "source_sha256": "3842b481a6c464acf01ba4f3fee273b599d8e37f21bf4582894ade337ac95433",
+  "actors": [
+    "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+    "0xa52033e778251edb7ecf0681e4e6fbc850141276"
+  ],
+  "steps": [
+    {
+      "label": "deploy",
+      "method": "deploy",
+      "args": [],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0x2429f71d5844a935f587ca6034821a93b4ce64064c93305cec33eb86018516ba",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "request-owner",
+      "method": "request",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "a4f2b11d73094ca2b7c945aca7f82bcc"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0xb211065080d4f3050c17c32c7478e8f1658ecfec2d0a5cc4d8f7678cf7bffc2b",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "reject-unavailable-marker",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0xc486989e7283f6c42b19173b79c0d0acb98778b50277f660ca32074a22f94749",
+      "reject": "Public proof marker unavailable",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Public proof marker unavailable"
+      }
+    },
+    {
+      "label": "reject-wrong-marker",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0xc67baae1b6b8a2411a76313e0178befec100f0ee63689f7fcdbce5fb22914928",
+      "reject": "Public marker does not match",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Public marker does not match"
+      }
+    },
+    {
+      "label": "reject-marker-after-publication",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0xe67ade139b2fd3f56fb66962653e4df10526ad8902ef5eb5f26d149b1101db6c",
+      "reject": "Public marker does not match",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Public marker does not match"
+      }
+    },
+    {
+      "label": "prove-owner",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0xeb65fcefcd76dcc8bd7ef39fe4b3ba0855806c7caf8c8707180b5d34e0741b47",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "reject-replayed-proof",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0x49bbe0e76f4fd1819b7cc94a9b88614e4907bd63df2bd2d2e127ee769685f197",
+      "reject": "No challenge for caller",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "No challenge for caller"
+      }
+    },
+    {
+      "label": "reject-outsider-release",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        1
+      ],
+      "actor": "0xa52033e778251edb7ecf0681e4e6fbc850141276",
+      "hash": "0xcac9a30c249bf63a8a8fe0d01c81126db92af39c1a2f5aa825c9c6dec242da6b",
+      "reject": "Active lease owner required",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Active lease owner required"
+      }
+    },
+    {
+      "label": "reject-stale-release",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        0
+      ],
+      "actor": "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493",
+      "hash": "0x7f80ee8af9328c1d80c4e23070c1f187762081597f492d682713bd592a323ba6",
+      "reject": "Lease generation changed",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Lease generation changed"
+      }
+    }
+  ],
+  "readbacks": [
+    {
+      "method": "get_lease",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "value": "{\"owner\": \"0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493\", \"expires\": 1796578760, \"generation\": 1, \"marker\": \"61819ac3b12d0fa9d3e0352d6ce30588a71e37a2cc60f2165bd800d2aabf2e44\"}"
+    },
+    {
+      "method": "get_challenge",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "0xdbb57d0ba0fcc6b867fff2b979489e99c71c9493"
+      ],
+      "value": ""
+    }
+  ],
+  "funded": true,
+  "address": "0x64ea56aaEA1D5ADb71FEdF7dD049C9D3b51A69C9",
+  "complete": true
+}

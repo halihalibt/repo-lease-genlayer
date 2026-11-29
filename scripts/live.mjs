@@ -15,6 +15,9 @@ if (readFileSync("genlayer-repo-proof.txt","utf8").trim() !== expected) {
   console.log("Publish challenge marker to public main before resuming:", expected);
   process.exit(0);
 }
+if (journal.steps.some(step => step.label === "reject-marker-after-publication")) {
+  await tx("reject-marker-after-publication", "prove", [repo], 0, "Public marker does not match");
+}
 await tx("prove-owner", "prove", [repo]);
 const lease = JSON.parse(await get("get_lease",[repo]));
 assert.equal(lease.owner, actors[0]);
