@@ -69,6 +69,9 @@ class LeaseTest(unittest.TestCase):
         self.book.release(REPO, 1)
         self.assertEqual(self.book.get_lease(REPO), "")
         self.assertEqual(self.book.generations[REPO], 2)
+        with self.assertRaisesRegex(ValueError, "Active lease owner required"):
+            self.book.release(REPO, 1)
+        self.assertEqual(self.book.generations[REPO], 2)
 
     def test_marker_domain_separation(self):
         self.assertNotEqual(marker("one",REPO,"alice","aa",0,10), marker("two",REPO,"alice","aa",0,10))
@@ -97,7 +100,6 @@ class LeaseTest(unittest.TestCase):
         self.assertEqual(successor["expires"], int((expires + timedelta(days=7)).timestamp()))
         self.assertEqual(self.book.get_challenge(REPO, "bob"), "")
 
-    @unittest.expectedFailure
     def test_owner_renewal_resets_expiry_and_invalidates_old_generations(self):
         self.publish()
         self.book.prove(REPO)
@@ -121,7 +123,6 @@ class LeaseTest(unittest.TestCase):
             self.book.prove(REPO)
         self.assertEqual(json.loads(self.book.get_lease(REPO)), renewed)
 
-    @unittest.expectedFailure
     def test_expired_owner_cannot_release_but_can_request_fresh_proof(self):
         self.publish()
         self.book.prove(REPO)
@@ -141,7 +142,6 @@ class LeaseTest(unittest.TestCase):
         self.assertEqual(renewed["generation"], original["generation"] + 1)
         self.assertEqual(renewed["expires"], int((reclaim_at + timedelta(days=7)).timestamp()))
 
-    @unittest.expectedFailure
     def test_proof_can_be_reestablished_after_release(self):
         self.publish()
         self.book.prove(REPO)

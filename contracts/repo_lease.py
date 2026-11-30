@@ -22,7 +22,7 @@ def marker(contract, repo, claimant, nonce, generation, deadline):
 
 
 def observe(repo, expected):
-    url = "https://raw.githubusercontent.com/" + repo + "/refs/heads/main/" + MARKER_PATH
+    url = "https://raw.githubusercontent.com/" + repo + "/refs/heads/main/" + MARKER_PATH + "?challenge=" + expected
     response = gl.nondet.web.request(url, method="GET")
     if response.status != 200 or not response.body or len(response.body) > 128:
         raise ValueError("Public proof marker unavailable")
@@ -52,7 +52,7 @@ class RepoLease(gl.Contract):
             raise ValueError("Expected 16-byte hexadecimal nonce")
         key = self._challenge_key(repo)
         generation = int(self.generations.get(repo, u256(0)))
-        prior = json.loads(self.challenges.get(key, "{}"))
+        prior = json.loads(self.challenges.get(key, "") or "{}")
         if prior.get("nonce") == nonce:
             raise ValueError("Use a fresh nonce")
         deadline = stamp() + DAY
@@ -74,7 +74,7 @@ class RepoLease(gl.Contract):
         if challenge["generation"] != generation:
             raise ValueError("Challenge generation changed")
         owner = self._caller()
-        lease = json.loads(self.leases.get(repo, "{}"))
+        lease = json.loads(self.leases.get(repo, "") or "{}")
         if lease.get("expires", 0) > now and lease.get("owner") != owner:
             raise ValueError("Lease belongs to another wallet")
         expected = challenge["marker"]
@@ -92,7 +92,7 @@ class RepoLease(gl.Contract):
 
     @gl.public.write
     def release(self, repo: str, generation: u256) -> None:
-        lease = json.loads(self.leases.get(repo, "{}"))
+        lease = json.loads(self.leases.get(repo, "") or "{}")
         if lease.get("owner") != self._caller() or lease.get("expires", 0) <= stamp():
             raise ValueError("Active lease owner required")
         if lease["generation"] != int(generation):

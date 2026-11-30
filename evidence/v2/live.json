@@ -1,0 +1,227 @@
+{
+  "chain": 61999,
+  "source_sha256": "a55cfb0d99675cd0df35aa7f3f5dbf7d1fddac3a9b26cfe7be78cfa86b5f36f7",
+  "actors": [
+    "0x00218ba8ac799273c12bf869fabfe37a96031722",
+    "0x532e720d70f763d9fb485402d46012095016095a"
+  ],
+  "steps": [
+    {
+      "label": "deploy",
+      "method": "deploy",
+      "args": [],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x04ae9c453a3f33df694b24d98f61d6999794b2309be8641ea2c299d63cf99b2a",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "initial-request",
+      "method": "request",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "044ef6ebcfc85252a3d88f7025f7c6df"
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x4f8d1d177c05e110d5ff8015ee475a0399795d30a5382f2be689ce7e87ab6b07",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "initial-prove",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0xa86901c0b4e3956797c00371ca4da556d32513dd12a1c842a65101ea86b9d4e8",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "reject-replay",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x26225e79ca8a164a0cb07a1d11dade8aab91c2e159102b942b284fcecb34e02c",
+      "reject": "No challenge for caller",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "No challenge for caller"
+      }
+    },
+    {
+      "label": "renewal-request",
+      "method": "request",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "5941c263e558130eec6a04220ed14d6e"
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x0cc0074f7ac09309111714abf4c3d9912f1a561ae2b5b83003810f6665e855f8",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "renewal-prove",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x4ac7135d6b2f1d30a334e1d2459e2f08caddec439b9f791c6d46a06d7b9bbdd1",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "reject-stale-generation",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        1
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x3c51094c991af36fab143ba980fe140313642bfd9774494ccb64835bca1d8b12",
+      "reject": "Lease generation changed",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Lease generation changed"
+      }
+    },
+    {
+      "label": "reject-outsider-release",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        2
+      ],
+      "actor": "0x532e720d70f763d9fb485402d46012095016095a",
+      "hash": "0x8826f82e74fd33978915eb0de1eb7acc24951bff59bc58d840e64db0595a683c",
+      "reject": "Active lease owner required",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Active lease owner required"
+      }
+    },
+    {
+      "label": "release-renewed",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        2
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0x4c8a98369c7009d53d9b6464ca7cf95b362b72b38065dcdac558ccc36353d33d",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "reject-duplicate-release",
+      "method": "release",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        2
+      ],
+      "actor": "0x00218ba8ac799273c12bf869fabfe37a96031722",
+      "hash": "0xce64ef2d340fae7106e51686a2b9c5b80a93aa6b3bdf8114e8f11fe3dac85862",
+      "reject": "Active lease owner required",
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "ERROR",
+        "rejection": "Active lease owner required"
+      }
+    },
+    {
+      "label": "successor-request",
+      "method": "request",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "f275cfa7a1c6aaa5de709cceb8ad993a"
+      ],
+      "actor": "0x532e720d70f763d9fb485402d46012095016095a",
+      "hash": "0x3800a784a8d5f24f8e5bb558e4ca0215f40646afe851591390657ed3be5561cf",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    },
+    {
+      "label": "successor-prove",
+      "method": "prove",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "actor": "0x532e720d70f763d9fb485402d46012095016095a",
+      "hash": "0x782f0abda28157e53df26793aaefe6ef239603bdf938b180edfb998930f91f62",
+      "reject": null,
+      "receipt": {
+        "status": "FINALIZED",
+        "consensus": "MAJORITY_AGREE",
+        "execution": "SUCCESS"
+      }
+    }
+  ],
+  "readbacks": [
+    {
+      "method": "get_lease",
+      "args": [
+        "halihalibt/repo-lease-genlayer"
+      ],
+      "value": "{\"owner\": \"0x532e720d70f763d9fb485402d46012095016095a\", \"expires\": 1796623090, \"generation\": 4, \"marker\": \"8b53efe9828ee1fea786fddbdf1dc28611522c5e79d34f792b13d19b62e4892f\"}"
+    },
+    {
+      "method": "get_challenge",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "0x00218ba8ac799273c12bf869fabfe37a96031722"
+      ],
+      "value": ""
+    },
+    {
+      "method": "get_challenge",
+      "args": [
+        "halihalibt/repo-lease-genlayer",
+        "0x532e720d70f763d9fb485402d46012095016095a"
+      ],
+      "value": ""
+    }
+  ],
+  "funded": true,
+  "address": "0x0AFc1f087cd89d9bD5813E483A8EA6382D58eB65",
+  "complete": true
+}

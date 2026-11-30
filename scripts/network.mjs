@@ -48,11 +48,11 @@ export async function harness(sourceFile, verify = false) {
   const client = createClient({chain:studionet});
   const source = readFileSync(sourceFile, "utf8");
   const digest = createHash("sha256").update(source).digest("hex");
-  const lint = JSON.parse(readFileSync("evidence/genvm-lint.json"));
+  const lint = JSON.parse(readFileSync("evidence/v2/genvm-lint.json"));
   assert.equal(lint.source_sha256, digest);
   assert.equal(lint.result.ok, true);
   assert.equal(await client.request({method:"eth_chainId"}), "0xf22f");
-  const path = verify ? "evidence/live.json" : process.argv[2];
+  const path = verify ? "evidence/v2/live.json" : process.argv[2];
   if (!path) throw Error("Provide a private local journal path");
   const prior = existsSync(path) ? JSON.parse(readFileSync(path)) : null;
   if (prior) assert.equal(prior.source_sha256, digest);
