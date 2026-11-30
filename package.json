@@ -1,7 +1,7 @@
 {
   "name": "repo-lease-genlayer",
   "version": "1.0.0",
-  "description": "",
+  "description": "Expiring wallet-bound proof of publication on a public GitHub repository.",
   "directories": {
     "test": "tests"
   },
